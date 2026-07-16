@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elsayed Algawhary | Executive Data Strategy &amp; AI</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<!-- CDNs -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#004ac6",
+                        "primary-container": "#2563eb",
+                        "secondary": "#565e74",
+                        "surface": "#ffffff",
+                        "background": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#434655",
+                        "outline-variant": "#e0e3e5",
+                        "accent-blue": "#0053db"
+                    },
+                    borderRadius: {
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "3xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"]
+                    },
+                    boxShadow: {
+                        "premium": "0 20px 50px -12px rgba(0, 74, 198, 0.08)",
+                        "glass": "0 8px 32px 0 rgba(31, 38, 135, 0.07)"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #004ac6 0%, #2563eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#004ac6 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.05;
+        }
+        .nav-link-hover {
+            position: relative;
+        }
+        .nav-link-hover::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #004ac6;
+            transition: width 0.3s ease;
+        }
+        .nav-link-hover:hover::after {
+            width: 100%;
+        }
+        .typing-cursor::after {
+            content: "|";
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body class="bg-white text-on-surface font-body selection:bg-primary/10 selection:text-primary overflow-x-hidden">
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-50 transition-all duration-500" id="navbar">
+<div class="max-w-7xl mx-auto px-6 md:px-12 h-20 md:h-24 flex items-center justify-between">
+<a class="font-display text-xl md:text-2xl font-bold tracking-tight flex items-center gap-2" href="#">
+<span class="w-8 h-8 md:w-10 md:h-10 bg-primary rounded-xl flex items-center justify-center text-white text-lg md:text-xl">A</span>
+<span class="text-on-surface">Elsayed Algawhary</span>
+</a>
+<div class="hidden lg:flex items-center gap-10">
+<a class="nav-link-hover text-secondary font-semibold transition-colors" href="#about">About</a>
+<a class="nav-link-hover text-secondary font-semibold transition-colors" href="#expertise">Expertise</a>
+<a class="nav-link-hover text-secondary font-semibold transition-colors" href="#portfolio">Portfolio</a>
+<a class="nav-link-hover text-secondary font-semibold transition-colors" href="#experience">Experience</a>
+<a class="bg-primary text-white px-8 py-3 rounded-full font-bold hover:shadow-lg hover:shadow-primary/20 transform hover:-translate-y-0.5 transition-all" href="#contact">Consult Now</a>
+</div>
+<button class="lg:hidden text-on-surface p-2" id="mobile-menu-btn">
+<i class="w-8 h-8" data-lucide="menu"></i>
+</button>
+</div>
+</nav>
+<!-- Mobile Menu -->
+<div class="fixed inset-0 bg-white z-[60] translate-x-full transition-transform duration-500 lg:hidden" id="mobile-menu">
+<div class="p-8 flex flex-col h-full">
+<div class="flex justify-end">
+<button class="p-2" id="mobile-close-btn"><i class="w-10 h-10" data-lucide="x"></i></button>
+</div>
+<div class="flex flex-col gap-8 mt-16 text-left">
+<a class="text-4xl font-display font-bold" href="#about">About</a>
+<a class="text-4xl font-display font-bold" href="#expertise">Expertise</a>
+<a class="text-4xl font-display font-bold" href="#portfolio">Portfolio</a>
+<a class="text-4xl font-display font-bold" href="#experience">Experience</a>
+<a class="text-4xl font-display font-bold text-primary" href="#contact">Contact</a>
+</div>
+</div>
+</div>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 pb-12 lg:pt-24 lg:pb-0 overflow-hidden" id="home">
+<div class="absolute inset-0 hero-pattern"></div>
+<div class="absolute top-1/4 right-0 w-1/2 h-1/2 bg-primary/5 blur-[120px] -z-10 rounded-full"></div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10">
+<div class="order-2 lg:order-1" data-aos="fade-up" data-aos-duration="1000">
+<div class="inline-flex items-center gap-3 px-5 py-2 bg-primary/5 text-primary rounded-full mb-6 md:mb-10 border border-primary/10">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<span class="text-xs md:text-sm font-bold uppercase tracking-[0.15em]">Strategic Executive Consulting</span>
+</div>
+<h1 class="font-display text-4xl md:text-6xl lg:text-8xl font-bold leading-[1.1] mb-6 md:mb-8 text-on-surface">
+                    Engineering <span class="text-gradient">Intelligence</span> <br class="hidden md:block"/>from Data.
+                </h1>
+<p class="text-lg md:text-2xl text-secondary mb-6 md:mb-8 h-8 md:h-12 typing-cursor font-medium" id="typing-text"></p>
+<p class="text-base md:text-xl text-on-surface-variant max-w-xl mb-8 md:mb-12 leading-relaxed">
+                    Senior Data Strategy Specialist transforming complex multi-dimensional datasets into high-impact executive assets. Leveraging AI and BI to drive enterprise ROI.
+                </p>
+<div class="flex flex-col sm:flex-row flex-wrap gap-4 md:gap-6">
+<a class="px-8 md:px-10 py-4 md:py-5 bg-primary text-white rounded-2xl font-bold uppercase tracking-widest flex items-center justify-center gap-3 shadow-xl shadow-primary/20 hover:-translate-y-1 transition-all text-sm md:text-base" href="https://drive.google.com/drive/folders/1OGNHqinLgARTneowYwJSBMSGGaEVcn4X" target="_blank">
+                        Download Portfolio <i class="w-5 h-5" data-lucide="download"></i>
+</a>
+<a class="px-8 md:px-10 py-4 md:py-5 border-2 border-outline-variant text-on-surface rounded-2xl font-bold uppercase tracking-widest hover:bg-gray-50 transition-all text-sm md:text-base text-center" href="#portfolio">
+                        Case Studies
+                    </a>
+</div>
+</div>
+<div class="relative order-1 lg:order-2 px-4 md:px-0" data-aos="zoom-in" data-aos-duration="1200">
+<div class="absolute -inset-10 bg-primary/5 rounded-[4rem] blur-3xl hidden md:block"></div>
+<div class="relative glass-card p-3 md:p-5 rounded-[2.5rem] md:rounded-[3.5rem] border-white shadow-premium max-w-md mx-auto lg:max-w-none">
+<img alt="Elsayed Algawhary" class="w-full aspect-[4/5] object-cover rounded-[2rem] md:rounded-[2.5rem] transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4JevyBTazxrUoXpRY6ldkVh1uKwolnjSaLMU3BCQc5Ca1E0f8SPjTrzi35zGPfM5Ak8W2GMmtJt-CCEflOZE87md7mP1YMQRDpDO75ioGL_o-syzSSWJwO_R_2eU3vkeUVcvtqIYjv4nfVhIX7HtEQguAO2LWbDllRscYFUm3x7HuaEaVOaoMCklKgCCG6LIk26AnKYANMF4YhkiExC_O0F4iS24oOVnv7zlipQG9kMnU9PZPJyg81nabZYnky1v0okBYNMv8twA"/>
+<!-- Stats Overlays -->
+<div class="absolute -bottom-6 md:-bottom-10 -left-4 md:-left-10 glass-card p-4 md:p-8 rounded-2xl md:rounded-3xl shadow-xl animate-bounce-slow">
+<div class="flex items-center gap-3 md:gap-5">
+<div class="p-3 md:p-4 bg-primary text-white rounded-xl md:rounded-2xl">
+<i class="w-5 h-5 md:w-8 md:h-8" data-lucide="trending-up"></i>
+</div>
+<div>
+<p class="text-[10px] md:text-xs font-bold text-secondary uppercase tracking-widest">ROI Impact</p>
+<p class="text-xl md:text-3xl font-bold text-on-surface">$1.2M+</p>
+</div>
+</div>
+</div>
+<div class="absolute -top-4 md:-top-6 -right-4 md:-right-6 glass-card p-3 md:p-6 rounded-xl md:rounded-2xl shadow-lg border border-primary/5">
+<div class="flex items-center gap-2 md:gap-3">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-gray-200 border-2 border-white"></div>
+<div class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-gray-300 border-2 border-white"></div>
+<div class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-primary border-2 border-white flex items-center justify-center text-[8px] md:text-[10px] text-white font-bold">+25</div>
+</div>
+<p class="text-[10px] md:text-xs font-bold text-secondary">Global Partners</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Key Metrics -->
+<section class="py-16 md:py-24 border-y border-gray-100">
+<div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 text-center">
+<div data-aos="fade-up" data-aos-delay="100">
+<p class="font-display text-4xl md:text-6xl font-bold text-primary mb-2">5+</p>
+<p class="text-[10px] md:text-sm font-bold text-secondary uppercase tracking-[0.2em]">Years Expertise</p>
+</div>
+<div data-aos="fade-up" data-aos-delay="200">
+<p class="font-display text-4xl md:text-6xl font-bold text-primary mb-2">120+</p>
+<p class="text-[10px] md:text-sm font-bold text-secondary uppercase tracking-[0.2em]">Solutions Built</p>
+</div>
+<div data-aos="fade-up" data-aos-delay="300">
+<p class="font-display text-4xl md:text-6xl font-bold text-primary mb-2">25+</p>
+<p class="text-[10px] md:text-sm font-bold text-secondary uppercase tracking-[0.2em]">Global Clients</p>
+</div>
+<div data-aos="fade-up" data-aos-delay="400">
+<p class="font-display text-4xl md:text-6xl font-bold text-primary mb-2">15+</p>
+<p class="text-[10px] md:text-sm font-bold text-secondary uppercase tracking-[0.2em]">Accreditations</p>
+</div>
+</div>
+</section>
+<!-- About & Mission -->
+<section class="py-20 md:py-32 bg-gray-50/50" id="about">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32 items-center">
+<div data-aos="fade-right">
+<span class="text-xs md:text-sm font-bold text-primary uppercase tracking-[0.3em] mb-6 block">The Strategic Narrative</span>
+<h2 class="font-display text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8 md:mb-10">Bridging Technical <br class="hidden md:block"/>Complexity &amp; Vision.</h2>
+<div class="space-y-6 md:space-y-8 text-lg md:text-xl text-on-surface-variant leading-relaxed font-light">
+<p>I am <span class="font-bold text-on-surface">Elsayed Algawhary</span>, a Data Executive dedicated to the art of translation. My mission is to decode multi-dimensional datasets into actionable narratives that empower executive leadership.</p>
+<p>With a foundation in statistical modeling and a focus on intuitive UI/UX for dashboards, I ensure that critical information is not just visible, but immediately operational for billion-dollar decisions.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10 pt-10 md:pt-12">
+<div class="flex gap-4 md:gap-5">
+<div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary border border-gray-100 shrink-0">
+<i data-lucide="shield-check"></i>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-1">Data Ethics</h4>
+<p class="text-sm text-secondary">Unwavering integrity in data governance.</p>
+</div>
+</div>
+<div class="flex gap-4 md:gap-5">
+<div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary border border-gray-100 shrink-0">
+<i data-lucide="zap"></i>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-1">ML-First</h4>
+<p class="text-sm text-secondary">Proactive, predictive-led innovation.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6 md:gap-8" data-aos="fade-left">
+<div class="bg-white p-8 md:p-12 rounded-[2.5rem] md:rounded-[3rem] shadow-premium border border-gray-50 group hover:-translate-y-2 transition-all">
+<div class="flex items-center gap-6 mb-6">
+<div class="w-12 h-12 md:w-16 md:h-16 bg-primary/5 text-primary rounded-2xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
+<i class="w-6 h-6 md:w-8 md:h-8" data-lucide="pie-chart"></i>
+</div>
+<h3 class="font-display text-2xl md:text-3xl font-bold">BI Mastery</h3>
+</div>
+<p class="text-base md:text-lg text-secondary">Immersive visualization ecosystems that track and predict performance across global infrastructures.</p>
+</div>
+<div class="bg-primary p-8 md:p-12 rounded-[2.5rem] md:rounded-[3rem] shadow-xl text-white group hover:-translate-y-2 transition-all">
+<div class="flex items-center gap-6 mb-6">
+<div class="w-12 h-12 md:w-16 md:h-16 bg-white/10 text-white rounded-2xl flex items-center justify-center">
+<i class="w-6 h-6 md:w-8 md:h-8" data-lucide="brain-circuit"></i>
+</div>
+<h3 class="font-display text-2xl md:text-3xl font-bold">Predictive AI</h3>
+</div>
+<p class="text-base md:text-lg opacity-80">Custom ML models designed to forecast market shifts, operational risks, and customer lifetime value.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Mastery -->
+<section class="py-20 md:py-32" id="expertise">
+<div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-16 md:mb-24">
+<span class="text-xs md:text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4 block">Core Capabilities</span>
+<h2 class="font-display text-3xl md:text-5xl lg:text-6xl font-bold">Technical Proficiency Matrix</h2>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+<!-- Core Analysis -->
+<div class="p-8 md:p-12 glass-card rounded-[2.5rem] md:rounded-[3rem] shadow-glass border border-gray-100 group transition-all" data-aos="fade-up" data-aos-delay="100">
+<div class="flex items-center gap-5 mb-8 md:mb-12">
+<div class="p-4 bg-primary/5 text-primary rounded-2xl group-hover:scale-110 transition-transform">
+<i class="w-8 h-8" data-lucide="database"></i>
+</div>
+<h3 class="font-display text-xl md:text-2xl font-bold">Data Engineering</h3>
+</div>
+<div class="space-y-8 md:space-y-10">
+<div class="space-y-3">
+<div class="flex justify-between text-sm font-bold"><span>PYTHON &amp; R</span><span>95%</span></div>
+<div class="h-1.5 w-full bg-gray-100 rounded-full"><div class="h-full bg-primary rounded-full" style="width: 95%"></div></div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-sm font-bold"><span>SQL (POSTGRESQL)</span><span>98%</span></div>
+<div class="h-1.5 w-full bg-gray-100 rounded-full"><div class="h-full bg-primary rounded-full" style="width: 98%"></div></div>
+</div>
+</div>
+</div>
+<!-- Visualization -->
+<div class="p-8 md:p-12 glass-card rounded-[2.5rem] md:rounded-[3rem] shadow-glass border border-gray-100 group transition-all" data-aos="fade-up" data-aos-delay="200">
+<div class="flex items-center gap-5 mb-8 md:mb-12">
+<div class="p-4 bg-primary/5 text-primary rounded-2xl group-hover:scale-110 transition-transform">
+<i class="w-8 h-8" data-lucide="layout-dashboard"></i>
+</div>
+<h3 class="font-display text-xl md:text-2xl font-bold">Visualization</h3>
+</div>
+<div class="space-y-8 md:space-y-10">
+<div class="space-y-3">
+<div class="flex justify-between text-sm font-bold"><span>POWER BI &amp; TABLEAU</span><span>98%</span></div>
+<div class="h-1.5 w-full bg-gray-100 rounded-full"><div class="h-full bg-primary rounded-full" style="width: 98%"></div></div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-sm font-bold"><span>EXECUTIVE UI/UX</span><span>92%</span></div>
+<div class="h-1.5 w-full bg-gray-100 rounded-full"><div class="h-full bg-primary rounded-full" style="width: 92%"></div></div>
+</div>
+</div>
+</div>
+<!-- AI/ML -->
+<div class="p-8 md:p-12 glass-card rounded-[2.5rem] md:rounded-[3rem] shadow-glass border border-gray-100 group transition-all" data-aos="fade-up" data-aos-delay="300">
+<div class="flex items-center gap-5 mb-8 md:mb-12">
+<div class="p-4 bg-primary/5 text-primary rounded-2xl group-hover:scale-110 transition-transform">
+<i class="w-8 h-8" data-lucide="cpu"></i>
+</div>
+<h3 class="font-display text-xl md:text-2xl font-bold">Machine Learning</h3>
+</div>
+<div class="space-y-8 md:space-y-10">
+<div class="space-y-3">
+<div class="flex justify-between text-sm font-bold"><span>SCIKIT-LEARN &amp; NLP</span><span>90%</span></div>
+<div class="h-1.5 w-full bg-gray-100 rounded-full"><div class="h-full bg-primary rounded-full" style="width: 90%"></div></div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-sm font-bold"><span>DEEP LEARNING</span><span>85%</span></div>
+<div class="h-1.5 w-full bg-gray-100 rounded-full"><div class="h-full bg-primary rounded-full" style="width: 85%"></div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tool stack -->
+<div class="max-w-7xl mx-auto px-6 md:px-12 mt-20 md:mt-32 pt-16 md:pt-20 border-t border-gray-50 overflow-x-hidden">
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-20 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all">
+<img alt="Python" class="h-6 md:h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-5QKtdaPVcku4rTntaOaolitcgUyVS6jHwuew5FL9HDZFBMk6o8uU6sFNexTcin0IaohJDmieO9pnQ-A16cMe5dKc8KSP_tVdzcV-iQZ8KSpmH6jRa5fbK2iAvNWiRz1b_5ACM_sggbs-JfPmjD9WYo0BYgvzDD8arzWykiD7vYn6o7LjeAHBQv6dUJUuMS23fdPQ7SnnEhVGdL47GIhSNMJMBrrmx-Xbxozi5tWQ_asgZG5VVudrd1IAULhpZkMJkhZAG0bMvms"/>
+<img alt="PostgreSQL" class="h-6 md:h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmpce7CwI5k1Xqrdo8X9_iyXUMz9qaLFYDUtDz5lr-_koyg_AHWK353k069dU4bnEhF1dFgxte7zZgkQgS1DT4OzbzJeCXkvRBmb4LlNXefhOu3kN6Ov3BdODFyvRwEk1E8EGAC3ktjRnT-4oNPEu23CqJM4lphFro8pCZGJ-OdrlCVyYmD-kD2YLZ0pn8g5YlOR4fezAMNyMVtUEOfs6Ts4kWAALTGE_2uwjkoNOd7a4sRbYFGMroWf3H83rGVk48xJN9GKuHgbU"/>
+<img alt="Excel" class="h-6 md:h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHET70-8SzdrR7wCsPmBMCL5cVGmFKW8IkLNCpmBmnYfQ7c5-Jt9BwI61vzXG2y9yJQJ3PcVRZRj9KCSfOdZZo36MSdx22pLDQxoJwWuCJ1DxTLry6pT2Gp1k6byckkYm0M2L7zd3JGSvubZMMb59rwT3NHqFA9X9BvJIL0g-sPmhjVOK8FT4oa_kDU32PiFqqi9FT-e3l-hWX-baa7bKYetmmLVIexC0ZK9THuIqz3gXWch_3JRxR3jJXgULP3slnwXzzP5nub50"/>
+<img alt="Power BI" class="h-6 md:h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAttE1XHswynVQV9KmVo6glJVz8NJ9LjnWilWatecqvT73brAun1edpFExYXZ6wwy9pxMyhJEaEzYm7O98MFVSmhTco2oe-QkObERFonHwsf9LtqG9zx32HXwg7pvhF4PYdTJ-uEZyCZFlIffREpiXsUojH1HtxM4EKMegMwl5MND5nEJXCI6hh89DPuk3hYVtr2WrjKggTfuExI-KDWFRVl2oQ8xtDtMRi0DDoRX3DGJ-oOsmZlHtnNuTEmIYM9UW2G2ILBM3qW7k"/>
+<img alt="Microsoft" class="h-6 md:h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoRQy3DR0zIAksJgUY576c2uBXLF512DeawC0crIOCpwgh560TCf9RJOVuWzqBLqe6YYDTgiGSi1n2wJ-P5hOz6T_T5owOJfIAZaptOVqBTADgOmntrKk_BV9DawNqS8wnuPwU4tfF0uoyxD9PNJ2sxCqAdnOVIA5EaHjgTZ0m0Fhmlr56DID0AVB_kUURwMPbTUo9sXRpsvi-XeghUKiQvrPZPhvE7cfXz88xMU759nlwVBT1Hbo4Hd6PUz6Wbanx0k_DaX4T16c"/>
+<img alt="Figma" class="h-6 md:h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL5b8o5PIcD-Cj74FNHfeBMY_gdPL81NzoW-v2WcXdpuZoQTb-DEhnSetOHhrfZhggBC0d5AbWKE1QW_653f41pO0sOcjcgzlrmAE8QysmfhXnreRaHvd2OByAcx2PLfZXsGdgpctitE1fBZtfe0xtrCt2hT76g_u4rH4tcXFp0eH_s1Tj9byOy6JfhPx1ZqhXy9EzbJYl6PQPbCGN2M94EjTHQ6CDGjmBn4e_3MTgVxfSNtDAkXYafp_pPP8M_h1cZbwYvFKSSS8"/>
+</div>
+</div>
+</section>
+<!-- Case Studies -->
+<section class="py-20 md:py-32 bg-on-surface text-white" id="portfolio">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-10 mb-16 md:mb-24">
+<div class="max-w-2xl">
+<span class="text-xs md:text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4 block">Strategic Portfolio</span>
+<h2 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold mt-4 leading-tight">High-Impact Case Studies</h2>
+</div>
+<a class="px-8 md:px-10 py-4 md:py-5 bg-white text-primary rounded-2xl font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-3 shadow-premium w-full md:w-auto text-sm md:text-base" href="https://github.com/Elsayed-Algawhary" target="_blank">
+                    Full Repository <i class="w-5 h-5" data-lucide="external-link"></i>
+</a>
+</div>
+<div class="space-y-24 md:space-y-48">
+<!-- Case Study 1 -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center" data-aos="fade-up">
+<div class="lg:col-span-7 relative group cursor-pointer overflow-hidden rounded-[2.5rem] md:rounded-[4rem] shadow-2xl">
+<img alt="Enterprise Sales Ecosystem" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlzwLbC9yDivrCIpSzhG8imnLrDj0DQYWCTBquWU81SWxrYr92SvF1g0MSk3d7bnBzJosBwg-iwYKM8t15ehr0obyFJ51aqDLkBR62ecQx0rCUOC7xO3cqrzOCeEm7uQtX7P93f7d_6PbDMA2RuQ7ssWZiCpua0rwOXUeAAShXCtvcmAEV_qLpwUM6KxwO0O1AM7WT-3F-E3ow7-uTZ7_k0SdIqZaAdi5pERfAcGL0KiDqTUh5woVuL0XBVZWzcGVGKIPh8Pw-LJE"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm flex items-center justify-center">
+<span class="bg-white text-primary px-8 md:px-10 py-3 md:py-4 rounded-full font-bold uppercase tracking-widest shadow-xl text-sm md:text-base">View Details</span>
+</div>
+</div>
+<div class="lg:col-span-5 space-y-6 md:space-y-8">
+<div class="inline-block px-5 py-2 bg-primary/20 text-primary border border-primary/30 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">Enterprise Analytics</div>
+<h3 class="font-display text-3xl md:text-5xl font-bold leading-tight">Global Sales Performance Ecosystem</h3>
+<p class="text-lg md:text-xl text-white/70 leading-relaxed font-light">Consolidated fragmented sales data from 14 global regions into a single source of truth, enabling real-time decision-making for C-suite executives.</p>
+<div class="grid grid-cols-2 gap-4 md:gap-6 py-4 md:py-6">
+<div class="p-6 md:p-8 bg-white/5 rounded-2xl md:rounded-3xl border border-white/10 backdrop-blur-md text-center md:text-left">
+<p class="text-[10px] md:text-xs font-bold text-primary uppercase tracking-widest mb-2">Efficiency</p>
+<p class="text-3xl md:text-4xl font-bold">+22%</p>
+</div>
+<div class="p-6 md:p-8 bg-white/5 rounded-2xl md:rounded-3xl border border-white/10 backdrop-blur-md text-center md:text-left">
+<p class="text-[10px] md:text-xs font-bold text-primary uppercase tracking-widest mb-2">ROI Impact</p>
+<p class="text-3xl md:text-4xl font-bold">$1.2M</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 md:gap-4 pt-2 md:pt-4">
+<span class="px-4 md:px-5 py-2 bg-white/10 rounded-xl text-[10px] md:text-xs font-bold border border-white/10">POWER BI</span>
+<span class="px-4 md:px-5 py-2 bg-white/10 rounded-xl text-[10px] md:text-xs font-bold border border-white/10">POSTGRESQL</span>
+<span class="px-4 md:px-5 py-2 bg-white/10 rounded-xl text-[10px] md:text-xs font-bold border border-white/10">PYTHON</span>
+</div>
+</div>
+</div>
+<!-- Case Study 2 -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center" data-aos="fade-up">
+<div class="lg:col-span-5 order-2 lg:order-1 space-y-6 md:space-y-8">
+<div class="inline-block px-5 py-2 bg-blue-500/20 text-blue-400 border border-blue-400/30 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">HR Strategy</div>
+<h3 class="font-display text-3xl md:text-5xl font-bold leading-tight">Strategic Attrition Prediction Suite</h3>
+<p class="text-lg md:text-xl text-white/70 leading-relaxed font-light">Developed a predictive attrition model to identify at-risk talent using ensemble learning, significantly reducing recruitment overhead and churn.</p>
+<div class="grid grid-cols-2 gap-4 md:gap-6 py-4 md:py-6">
+<div class="p-6 md:p-8 bg-white/5 rounded-2xl md:rounded-3xl border border-white/10 backdrop-blur-md text-center md:text-left">
+<p class="text-[10px] md:text-xs font-bold text-blue-400 uppercase tracking-widest mb-2">Retention</p>
+<p class="text-3xl md:text-4xl font-bold">+15%</p>
+</div>
+<div class="p-6 md:p-8 bg-white/5 rounded-2xl md:rounded-3xl border border-white/10 backdrop-blur-md text-center md:text-left">
+<p class="text-[10px] md:text-xs font-bold text-blue-400 uppercase tracking-widest mb-2">Accuracy</p>
+<p class="text-3xl md:text-4xl font-bold">92%</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 md:gap-4 pt-2 md:pt-4">
+<span class="px-4 md:px-5 py-2 bg-white/10 rounded-xl text-[10px] md:text-xs font-bold border border-white/10">SCIKIT-LEARN</span>
+<span class="px-4 md:px-5 py-2 bg-white/10 rounded-xl text-[10px] md:text-xs font-bold border border-white/10">TABLEAU</span>
+<span class="px-4 md:px-5 py-2 bg-white/10 rounded-xl text-[10px] md:text-xs font-bold border border-white/10">BIGQUERY</span>
+</div>
+</div>
+<div class="lg:col-span-7 order-1 lg:order-2 relative group cursor-pointer overflow-hidden rounded-[2.5rem] md:rounded-[4rem] shadow-2xl">
+<img alt="HR Analytics Suite" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYyBnmAzhkzsfallrqZseJXRHq1gI2T54eKzdQaYmETzO7HupyML_N9gQe44uwDO0QaumMwHPsNwW1KdLv5Py3vTno9lfwS4mwmk5RNe4LtdYEHf3OjYWPdkb4gPz6G6Xhpao0mD5IuDr3uSP__k93NGqY1ehKeUH6IdSyN47iKPwUOv0sN3MN-fzlUGIv-DFCMpBj_txPlC0PWKoAtUfDok7bdr7VFZ-yNfjqZba-v-qOQk_t3ufOsreZqwaBY4D4BF-F7gyI2L8"/>
+<div class="absolute inset-0 bg-blue-600/40 opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm flex items-center justify-center">
+<span class="bg-white text-blue-600 px-8 md:px-10 py-3 md:py-4 rounded-full font-bold uppercase tracking-widest shadow-xl text-sm md:text-base">Deep Dive</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services -->
+<section class="py-20 md:py-32 bg-white">
+<div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-16 md:mb-24">
+<span class="text-xs md:text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4 block">Consulting Specializations</span>
+<h2 class="font-display text-3xl md:text-5xl lg:text-6xl font-bold">Solutions for Data Maturity</h2>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10">
+<div class="p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-gray-100 bg-gray-50/30 hover:bg-white hover:shadow-premium transition-all duration-500" data-aos="fade-up" data-aos-delay="100">
+<div class="w-14 h-14 md:w-16 md:h-16 bg-primary text-white rounded-2xl flex items-center justify-center mb-6 md:mb-8 shadow-lg shadow-primary/20">
+<i class="w-6 h-6 md:w-8 md:h-8" data-lucide="compass"></i>
+</div>
+<h3 class="text-xl md:text-2xl font-bold mb-4">Data Strategy</h3>
+<p class="text-sm md:text-base text-secondary leading-relaxed">Building roadmaps for data-driven organizational maturity, governance, and architecture.</p>
+</div>
+<div class="p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-gray-100 bg-gray-50/30 hover:bg-white hover:shadow-premium transition-all duration-500" data-aos="fade-up" data-aos-delay="200">
+<div class="w-14 h-14 md:w-16 md:h-16 bg-primary text-white rounded-2xl flex items-center justify-center mb-6 md:mb-8 shadow-lg shadow-primary/20">
+<i class="w-6 h-6 md:w-8 md:h-8" data-lucide="bar-chart-3"></i>
+</div>
+<h3 class="text-xl md:text-2xl font-bold mb-4">BI Systems</h3>
+<p class="text-sm md:text-base text-secondary leading-relaxed">End-to-end dashboard development and real-time reporting pipelines with executive UI/UX.</p>
+</div>
+<div class="p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-gray-100 bg-gray-50/30 hover:bg-white hover:shadow-premium transition-all duration-500" data-aos="fade-up" data-aos-delay="300">
+<div class="w-14 h-14 md:w-16 md:h-16 bg-primary text-white rounded-2xl flex items-center justify-center mb-6 md:mb-8 shadow-lg shadow-primary/20">
+<i class="w-6 h-6 md:w-8 md:h-8" data-lucide="sparkles"></i>
+</div>
+<h3 class="text-xl md:text-2xl font-bold mb-4">Custom AI/ML</h3>
+<p class="text-sm md:text-base text-secondary leading-relaxed">Bespoke model training for churn prediction, demand forecasting, and natural language processing.</p>
+</div>
+<div class="p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-gray-100 bg-gray-50/30 hover:bg-white hover:shadow-premium transition-all duration-500" data-aos="fade-up" data-aos-delay="400">
+<div class="w-14 h-14 md:w-16 md:h-16 bg-primary text-white rounded-2xl flex items-center justify-center mb-6 md:mb-8 shadow-lg shadow-primary/20">
+<i class="w-6 h-6 md:w-8 md:h-8" data-lucide="graduation-cap"></i>
+</div>
+<h3 class="text-xl md:text-2xl font-bold mb-4">Exec Training</h3>
+<p class="text-sm md:text-base text-secondary leading-relaxed">Upskilling leadership in data literacy and AI strategic implementation within the enterprise.</p>
+</div>
+</div>
+</section>
+<!-- Professional Timeline -->
+<section class="py-20 md:py-32 bg-gray-50" id="experience">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="text-center mb-16 md:mb-24">
+<span class="text-xs md:text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4 block">Professional Journey</span>
+<h2 class="font-display text-3xl md:text-5xl lg:text-6xl font-bold">The Narrative Timeline</h2>
+</div>
+<div class="max-w-4xl mx-auto relative pl-8 md:pl-12 border-l-2 border-primary/20">
+<!-- Entry 1 -->
+<div class="relative pb-16 md:pb-20" data-aos="fade-up">
+<div class="absolute -left-[42px] md:-left-[54px] top-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-white border-4 border-primary flex items-center justify-center shadow-lg">
+<div class="w-2.5 h-2.5 md:w-3 md:h-3 bg-primary rounded-full animate-pulse"></div>
+</div>
+<div class="glass-card p-8 md:p-12 rounded-[2rem] md:rounded-[2.5rem] shadow-premium hover:border-primary/20 transition-all group">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 gap-4">
+<div>
+<h3 class="text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors">Senior Data Analyst</h3>
+<p class="text-primary font-bold text-base md:text-lg mt-1">Leading Tech Solutions Corp</p>
+</div>
+<span class="px-6 py-2 bg-primary/10 text-primary rounded-full text-xs md:text-sm font-bold">2021 — Present</span>
+</div>
+<ul class="space-y-4 md:space-y-6 text-on-surface-variant text-base md:text-lg list-none pl-0">
+<li class="flex gap-4">
+<i class="text-primary shrink-0 w-5 h-5 md:w-6 md:h-6 mt-1" data-lucide="check-circle-2"></i>
+<span>Spearheaded centralized Data Warehouse deployment, optimizing query speed by 40%.</span>
+</li>
+<li class="flex gap-4">
+<i class="text-primary shrink-0 w-5 h-5 md:w-6 md:h-6 mt-1" data-lucide="check-circle-2"></i>
+<span>Implemented predictive maintenance for fleet management, saving $200k in annual repairs.</span>
+</li>
+<li class="flex gap-4">
+<i class="text-primary shrink-0 w-5 h-5 md:w-6 md:h-6 mt-1" data-lucide="check-circle-2"></i>
+<span>Mentored a team of 5 analysts in advanced SQL and executive visualization standards.</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="relative pb-10" data-aos="fade-up">
+<div class="absolute -left-[42px] md:-left-[54px] top-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-white border-4 border-gray-200 flex items-center justify-center">
+</div>
+<div class="glass-card p-8 md:p-12 rounded-[2rem] md:rounded-[2.5rem] shadow-premium hover:border-primary/20 transition-all group">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 gap-4">
+<div>
+<h3 class="text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors">Data Science Specialist</h3>
+<p class="text-primary font-bold text-base md:text-lg mt-1">Strategic Insight Group</p>
+</div>
+<span class="px-6 py-2 bg-gray-100 text-secondary rounded-full text-xs md:text-sm font-bold">2019 — 2021</span>
+</div>
+<ul class="space-y-4 md:space-y-6 text-on-surface-variant text-base md:text-lg list-none pl-0">
+<li class="flex gap-4">
+<i class="text-secondary shrink-0 w-5 h-5 md:w-6 md:h-6 mt-1" data-lucide="check-circle-2"></i>
+<span>Developed customer segmentation via K-means clustering to drive targeted hyper-growth.</span>
+</li>
+<li class="flex gap-4">
+<i class="text-secondary shrink-0 w-5 h-5 md:w-6 md:h-6 mt-1" data-lucide="check-circle-2"></i>
+<span>Automated ETL pipelines via Python/Airflow, reducing manual reporting by 60 hrs/month.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Certification Center -->
+<section class="py-20 md:py-32 bg-white">
+<div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-16 md:mb-24">
+<h2 class="font-display text-3xl md:text-5xl font-bold">Credentials &amp; Global Recognition</h2>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10">
+<div class="p-6 md:p-10 glass-card rounded-3xl text-center group hover:-translate-y-2 transition-all duration-500" data-aos="zoom-in" data-aos-delay="100">
+<img alt="Google" class="h-14 w-14 md:h-20 md:w-20 mx-auto mb-6 md:mb-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtUOiRnP1Hl8fE1AgkHhJA3xBMm_fM0XzEs_Q38cqdy3BsMBVsr3VtBWwVQBzUu9VlOZegHxwuoOkqxWpsjQmwkP6j18rIJrZIklTBAqEEUf7mpQ43AzyX2ZFZ6wpIvURHq4bFBohR79QGJN9aNGegvW8Ip7JFeaOpeGk_tn9-2PBklMReEyiIM-6nVSSAGWltgOq68ydA6ns1mOXLz_SN2CTMljGqKDL-7v8eImodaQGbw6LPvbjw2T6Uf2n_O5wKtdiJ3Zmuo40"/>
+<p class="font-bold text-lg md:text-xl mb-2">Google</p>
+<p class="text-secondary font-medium uppercase tracking-widest text-[8px] md:text-xs">Advanced Data Analytics</p>
+</div>
+<div class="p-6 md:p-10 glass-card rounded-3xl text-center group hover:-translate-y-2 transition-all duration-500" data-aos="zoom-in" data-aos-delay="200">
+<img alt="IBM" class="h-14 w-14 md:h-20 md:w-20 mx-auto mb-6 md:mb-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2Cn7VGF5piBkvgu3x2HBFBeY-a8VfcP98ts_yWqO2ZpkIFqScDh3gWiCuqalbYldVTkhdBGqru-2Uy2J6zR2kD4FWzzGJuUKf92KvDNsH5snOSZNxjQXlntwHipgzHrJEn4UypTEBR7VLcWdNNqMyuAZgESmQEcCiE6UOjw-4-WYMk4OH0k7ZZcb4-pgFK4AwC1V1pnQ2I8ru0JaW2QapCeK47q1T-TfNEAtvrDSpBB_tEN7ePRIuYoNtVNyaloL2AR248KhlSK8"/>
+<p class="font-bold text-lg md:text-xl mb-2">IBM</p>
+<p class="text-secondary font-medium uppercase tracking-widest text-[8px] md:text-xs">Data Science Professional</p>
+</div>
+<div class="p-6 md:p-10 glass-card rounded-3xl text-center group hover:-translate-y-2 transition-all duration-500" data-aos="zoom-in" data-aos-delay="300">
+<img alt="Microsoft" class="h-14 w-14 md:h-20 md:w-20 mx-auto mb-6 md:mb-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoRQy3DR0zIAksJgUY576c2uBXLF512DeawC0crIOCpwgh560TCf9RJOVuWzqBLqe6YYDTgiGSi1n2wJ-P5hOz6T_T5owOJfIAZaptOVqBTADgOmntrKk_BV9DawNqS8wnuPwU4tfF0uoyxD9PNJ2sxCqAdnOVIA5EaHjgTZ0m0Fhmlr56DID0AVB_kUURwMPbTUo9sXRpsvi-XeghUKiQvrPZPhvE7cfXz88xMU759nlwVBT1Hbo4Hd6PUz6Wbanx0k_DaX4T16c"/>
+<p class="font-bold text-lg md:text-xl mb-2">Microsoft</p>
+<p class="text-secondary font-medium uppercase tracking-widest text-[8px] md:text-xs">BI Reporting Specialist</p>
+</div>
+<div class="p-6 md:p-10 glass-card rounded-3xl text-center group hover:-translate-y-2 transition-all duration-500" data-aos="zoom-in" data-aos-delay="400">
+<img alt="Simplilearn" class="h-14 w-14 md:h-20 md:w-20 mx-auto mb-6 md:mb-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV77s0Jw8zeCIEBKN8DvHm8lOJYd_Wcqv7_iO1ZyoE-K9G8X0Z2VYsPEboXxsqHjj3mnjh-Mm3Q6pXiri6lwcdpbg3KPU1UmcWix1yrVtbhOWjvtCdPH4rpIVIA-XtEv6Xx1gn9wQcXucLYcIGXpkMlY0C8Zr5x8hmJq52ErlRjSeEC1EPnWifP4Bv8OPuh7ZbZMPCfWoSdc4ILr6mRTXezSWWGvctPss-nQdUatbAFlKl5_-KjNibgnsNQ49czrlB0l8uEQT5Tak"/>
+<p class="font-bold text-lg md:text-xl mb-2">Simplilearn</p>
+<p class="text-secondary font-medium uppercase tracking-widest text-[8px] md:text-xs">Big Data Engineering</p>
+</div>
+</div>
+</section>
+<!-- Visualization Vault -->
+<section class="py-20 md:py-32 bg-on-surface">
+<div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-16 md:mb-24">
+<span class="text-xs md:text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4 block">Vault</span>
+<h2 class="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white">The Working Process</h2>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+<div class="aspect-square overflow-hidden rounded-2xl md:rounded-3xl shadow-2xl relative group">
+<img alt="Data Architecture" class="w-full h-full object-cover group-hover:scale-125 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-5QKtdaPVcku4rTntaOaolitcgUyVS6jHwuew5FL9HDZFBMk6o8uU6sFNexTcin0IaohJDmieO9pnQ-A16cMe5dKc8KSP_tVdzcV-iQZ8KSpmH6jRa5fbK2iAvNWiRz1b_5ACM_sggbs-JfPmjD9WYo0BYgvzDD8arzWykiD7vYn6o7LjeAHBQv6dUJUuMS23fdPQ7SnnEhVGdL47GIhSNMJMBrrmx-Xbxozi5tWQ_asgZG5VVudrd1IAULhpZkMJkhZAG0bMvms"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="aspect-square overflow-hidden rounded-2xl md:rounded-3xl shadow-2xl relative group">
+<img alt="BI Visualization" class="w-full h-full object-cover group-hover:scale-125 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAttE1XHswynVQV9KmVo6glJVz8NJ9LjnWilWatecqvT73brAun1edpFExYXZ6wwy9pxMyhJEaEzYm7O98MFVSmhTco2oe-QkObERFonHwsf9LtqG9zx32HXwg7pvhF4PYdTJ-uEZyCZFlIffREpiXsUojH1HtxM4EKMegMwl5MND5nEJXCI6hh89DPuk3hYVtr2WrjKggTfuExI-KDWFRVl2oQ8xtDtMRi0DDoRX3DGJ-oOsmZlHtnNuTEmIYM9UW2G2ILBM3qW7k"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="aspect-square overflow-hidden rounded-2xl md:rounded-3xl shadow-2xl relative group">
+<img alt="Code Development" class="w-full h-full object-cover group-hover:scale-125 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrssGaNj5-GOwk2zxHgqCElQqE_2M5GaNbxvOmxWURjZph5FkmufMdqafbjnUFjLnz1JP31KluYM2O2M7bIkx0rPcOszccGQs-KK2i6vT7bED2SvZ80qIkmdRGNrQdU9X3aJ5lYIzfvOYIvU-kzzaVEKjWTQKA6rupOR3nz3m0AvEBFYMF9KHEJHhBRKSScjGGIUzqcVYWYaCpkPmmKvwQskFPCuGp7FDa9JQl-mvyfFZVn2gvAxdeLy-cPJ4ZVhhEPxJ8d28E1Uw"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="aspect-square overflow-hidden rounded-2xl md:rounded-3xl shadow-2xl relative group">
+<img alt="Strategic Insights" class="w-full h-full object-cover group-hover:scale-125 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoRQy3DR0zIAksJgUY576c2uBXLF512DeawC0crIOCpwgh560TCf9RJOVuWzqBLqe6YYDTgiGSi1n2wJ-P5hOz6T_T5owOJfIAZaptOVqBTADgOmntrKk_BV9DawNqS8wnuPwU4tfF0uoyxD9PNJ2sxCqAdnOVIA5EaHjgTZ0m0Fhmlr56DID0AVB_kUURwMPbTUo9sXRpsvi-XeghUKiQvrPZPhvE7cfXz88xMU759nlwVBT1Hbo4Hd6PUz6Wbanx0k_DaX4T16c"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-20 md:py-32 bg-white">
+<div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-16 md:mb-24">
+<span class="text-xs md:text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4 block">Impact</span>
+<h2 class="font-display text-3xl md:text-5xl lg:text-6xl font-bold">Executive Testimonials</h2>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+<div class="bg-gray-50 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] border border-gray-100 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+<p class="text-lg md:text-xl italic text-on-surface-variant leading-relaxed mb-8 md:mb-10">"Elsayed transformed our fragmented data silos into a powerful growth engine. His strategic vision for BI is unmatched."</p>
+<div>
+<p class="font-bold text-lg">Director of Operations</p>
+<p class="text-sm text-secondary">Global Logistics Firm</p>
+</div>
+</div>
+<div class="bg-gray-50 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] border border-gray-100 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+<p class="text-lg md:text-xl italic text-on-surface-variant leading-relaxed mb-8 md:mb-10">"The predictive attrition model reached 92% accuracy, fundamentally changing how we approach global talent retention."</p>
+<div>
+<p class="font-bold text-lg">VP of HR</p>
+<p class="text-sm text-secondary">Fortune 500 Technology</p>
+</div>
+</div>
+<div class="bg-gray-50 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] border border-gray-100 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300">
+<p class="text-lg md:text-xl italic text-on-surface-variant leading-relaxed mb-8 md:mb-10">"Exceptional ability to communicate complex data science concepts to a non-technical executive board. Highly recommended."</p>
+<div>
+<p class="font-bold text-lg">CEO</p>
+<p class="text-sm text-secondary">Strategic Fintech Partners</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-20 md:py-32 bg-gray-50" id="contact">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="bg-primary rounded-[2.5rem] md:rounded-[4rem] overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-[0_50px_100px_-20px_rgba(0,74,198,0.3)]">
+<div class="p-10 md:p-16 lg:p-24 text-white flex flex-col justify-between">
+<div>
+<h2 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8 md:mb-10">Let's build <br class="hidden md:block"/>your data future.</h2>
+<p class="text-xl md:text-2xl opacity-70 max-w-sm mb-12 md:mb-16 leading-relaxed">Currently available for executive consulting and leadership data roles.</p>
+<div class="space-y-8 md:space-y-12">
+<div class="flex items-center gap-6 md:gap-8 group">
+<div class="w-12 h-12 md:w-16 md:h-16 bg-white/10 rounded-2xl flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-primary transition-all">
+<i data-lucide="phone"></i>
+</div>
+<div>
+<p class="text-[10px] md:text-xs font-bold opacity-50 uppercase tracking-widest mb-1 md:mb-2">Direct Line</p>
+<div class="flex flex-col gap-1">
+<a class="text-xl md:text-2xl font-bold" href="tel:01027185916">01027185916</a>
+<a class="text-xl md:text-2xl font-bold" href="tel:01208198892">01208198892</a>
+</div>
+</div>
+</div>
+<a class="flex items-center gap-6 md:gap-8 group" href="mailto:elsayed.algawhary@gmail.com">
+<div class="w-12 h-12 md:w-16 md:h-16 bg-white/10 rounded-2xl flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-primary transition-all">
+<i data-lucide="mail"></i>
+</div>
+<div>
+<p class="text-[10px] md:text-xs font-bold opacity-50 uppercase tracking-widest mb-1 md:mb-2">Electronic Mail</p>
+<p class="text-base md:text-2xl font-bold break-all">elsayed.algawhary@gmail.com</p>
+</div>
+</a>
+</div>
+</div>
+<div class="flex gap-6 md:gap-8 mt-16 md:mt-24">
+<a class="w-12 h-12 md:w-14 md:h-14 bg-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-primary transition-all" href="https://www.linkedin.com/in/elsayed-algawhary-868299322/" target="_blank">
+<i data-lucide="linkedin"></i>
+</a>
+<a class="w-12 h-12 md:w-14 md:h-14 bg-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-primary transition-all" href="https://github.com/Elsayed-Algawhary" target="_blank">
+<i data-lucide="github"></i>
+</a>
+</div>
+</div>
+<div class="bg-white p-10 md:p-16 lg:p-24">
+<h3 class="text-3xl md:text-4xl font-display font-bold mb-8 md:mb-12">Submit a Strategic Brief</h3>
+<form class="space-y-6 md:space-y-8" id="contact-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+<div class="space-y-2">
+<label class="text-[10px] md:text-xs font-bold text-secondary uppercase tracking-widest">Full Name</label>
+<input class="w-full bg-gray-50 border-none rounded-2xl p-4 md:p-6 focus:ring-2 focus:ring-primary/20 transition-all text-on-surface" id="form-name" placeholder="John Doe" required="" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] md:text-xs font-bold text-secondary uppercase tracking-widest">Corporate Email</label>
+<input class="w-full bg-gray-50 border-none rounded-2xl p-4 md:p-6 focus:ring-2 focus:ring-primary/20 transition-all text-on-surface" id="form-email" placeholder="john@company.com" required="" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] md:text-xs font-bold text-secondary uppercase tracking-widest">Project Type</label>
+<select class="w-full bg-gray-50 border-none rounded-2xl p-4 md:p-6 focus:ring-2 focus:ring-primary/20 transition-all text-on-surface appearance-none" id="form-project">
+<option>Data Strategy &amp; BI</option>
+<option>Machine Learning Project</option>
+<option>Executive Corporate Training</option>
+<option>Other Partnership Inquiry</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] md:text-xs font-bold text-secondary uppercase tracking-widest">Brief Objectives</label>
+<textarea class="w-full bg-gray-50 border-none rounded-2xl p-4 md:p-6 focus:ring-2 focus:ring-primary/20 transition-all text-on-surface" id="form-message" placeholder="Describe your data challenges and vision..." required="" rows="5"></textarea>
+</div>
+<button class="w-full py-5 md:py-6 bg-primary text-white rounded-2xl font-bold uppercase tracking-[0.2em] text-xs md:text-sm shadow-xl shadow-primary/20 hover:-translate-y-1 transition-all" type="submit">
+                            Initialize Consulting Protocol
+                        </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-white border-t border-gray-100 py-16 md:py-20">
+<div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-10 md:gap-12">
+<div class="text-center md:text-left">
+<a class="font-display text-2xl font-bold text-on-surface tracking-tight" href="#">Elsayed Algawhary</a>
+<p class="text-secondary mt-4 font-medium italic text-sm md:text-base">Transforming raw data into strategic dominance.</p>
+<p class="text-secondary/50 text-xs md:text-sm mt-2">© 2024 Elsayed Algawhary. All Rights Reserved.</p>
+</div>
+<div class="flex items-center gap-8 md:gap-10">
+<a class="text-secondary hover:text-primary transition-all p-2 bg-gray-50 rounded-xl flex items-center justify-center hover:scale-110" href="https://www.linkedin.com/in/elsayed-algawhary-868299322/" target="_blank" title="LinkedIn">
+<i class="w-6 h-6" data-lucide="linkedin"></i>
+</a>
+<a class="text-secondary hover:text-primary transition-all p-2 bg-gray-50 rounded-xl flex items-center justify-center hover:scale-110" href="https://github.com/Elsayed-Algawhary" target="_blank" title="GitHub">
+<i class="w-6 h-6" data-lucide="github"></i>
+</a>
+<a class="text-secondary hover:text-primary transition-all p-2 bg-gray-50 rounded-xl flex items-center justify-center hover:scale-110" href="https://drive.google.com/drive/folders/1OGNHqinLgARTneowYwJSBMSGGaEVcn4X" target="_blank" title="Portfolio">
+<i class="w-6 h-6" data-lucide="folder-kanban"></i>
+</a>
+</div>
+</div>
+</footer>
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+        // Lucide Icons
+        lucide.createIcons();
+
+        // AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 50
+        });
+
+        // Typing Effect
+        const textElement = document.getElementById('typing-text');
+        const roles = ["Data Strategy Executive", "AI Implementation Expert", "BI Architect", "Predictive Analytics Leader"];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                textElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = 80;
+            if (isDeleting) typeSpeed /= 2;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                isDeleting = true;
+                typeSpeed = 2500;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        type();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('h-16', 'md:h-20', 'shadow-premium');
+                nav.classList.remove('md:h-24', 'h-20');
+            } else {
+                nav.classList.remove('h-16', 'md:h-20', 'shadow-premium');
+                nav.classList.add('md:h-24', 'h-20');
+            }
+        });
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileClose = document.getElementById('mobile-close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileClose.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+            document.body.style.overflow = 'auto';
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // WhatsApp Form Handler
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const email = document.getElementById('form-email').value;
+            const project = document.getElementById('form-project').value;
+            const message = document.getElementById('form-message').value;
+            
+            const whatsappNumber = "01027185916";
+            const text = encodeURIComponent(`Strategic Inquiry from ${name} (${email})\nProject: ${project}\n\nObjectives: ${message}`);
+            
+            window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+        });
+    </script>
+</body></html>
